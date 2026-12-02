@@ -1,0 +1,5 @@
+{
+  "transport": "ssh",
+  "host": "csu-hpc",
+  "remote_root": "/absolute/path/to/your/new/run"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "中南大学高性能计算平台"
+  short_description: "配置中南大学 Slurm 实验、估算机时、跟踪作业并核验科研产物"
+  default_prompt: "使用 $csu-hpc 把我的实验整理成可预览的提交计划，并写明资源预算和逐样本验收条件。"

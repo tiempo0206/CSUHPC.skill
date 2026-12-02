@@ -1,0 +1,49 @@
+{
+  "name": "gpu-synthetic",
+  "max_jobs": 2,
+  "max_gpu_hours": 0.2,
+  "stages": [
+    {
+      "name": "predict",
+      "script": "simulate.py",
+      "args": [
+        "gpu",
+        "0",
+        "--shards",
+        "2"
+      ],
+      "resources": {
+        "account": "REPLACE_ACCOUNT",
+        "partition": "gpu4Q",
+        "qos": "gpuq",
+        "nodes": 1,
+        "gpus_per_node": 1,
+        "cpus_per_task": 1,
+        "mem": "1G",
+        "time": "00:05:00"
+      },
+      "after": [],
+      "array": {
+        "count": 2,
+        "concurrency": 1
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "results/gpu-part-0.json",
+      "records": 2
+    },
+    {
+      "path": "results/gpu-part-1.json",
+      "records": 2
+    }
+  ],
+  "validator": [
+    "python3",
+    "verify_samples.py",
+    "gpu",
+    "0"
+  ],
+  "acceptance": "Four fixed samples across two shards. Require candidate accuracy minus baseline accuracy >= 0.25."
+}

@@ -1,0 +1,39 @@
+{
+  "name": "cpu-synthetic",
+  "max_jobs": 1,
+  "max_gpu_hours": 0,
+  "stages": [
+    {
+      "name": "predict",
+      "script": "simulate.py",
+      "args": [
+        "cpu",
+        "1"
+      ],
+      "resources": {
+        "account": "REPLACE_ACCOUNT",
+        "partition": "cpuQ",
+        "qos": "normal",
+        "nodes": 1,
+        "gpus_per_node": 0,
+        "cpus_per_task": 1,
+        "mem": "1G",
+        "time": "00:05:00"
+      },
+      "after": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "results/cpu-samples.json",
+      "records": 4
+    }
+  ],
+  "validator": [
+    "python3",
+    "verify_samples.py",
+    "cpu",
+    "1"
+  ],
+  "acceptance": "Four unique fixed sample IDs. Require candidate accuracy minus baseline accuracy >= 0.25."
+}
